@@ -27,6 +27,14 @@ android {
     }
 
     signingConfigs {
+        // Fixed, public test key so each new test build installs over the last one.
+        // Not for store releases: those use the KEYSTORE_* secrets below.
+        getByName("debug") {
+            storeFile = file("test-signing.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
         create("release") {
             val ks = System.getenv("KEYSTORE_FILE")
             if (ks != null) {

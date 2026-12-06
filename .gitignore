@@ -2,6 +2,7 @@
 build/
 local.properties
 *.jks
+!app/test-signing.keystore
 tools/obj/
 tools/eval
 tools/debug_draw
