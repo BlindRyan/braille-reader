@@ -1,0 +1,11 @@
+.gradle/
+build/
+local.properties
+*.jks
+tools/obj/
+tools/eval
+tools/debug_draw
+tools/read_image
+tools/rdbg
+tools/louis_test
+tools/selftest.txt

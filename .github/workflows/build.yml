@@ -1,0 +1,63 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.11.1"
+
+      - name: Engine self-test on synthetic braille photos
+        run: |
+          cd tools
+          mkdir -p obj
+          for f in ../app/src/main/cpp/liblouis/*.c; do gcc -O2 -w -c "$f" -I../app/src/main/cpp/liblouis -o obj/$(basename "$f" .c).o; done
+          g++ -O2 -std=c++17 -w -o read_image read_image.cpp ../app/src/main/cpp/reader.cpp ../app/src/main/cpp/braille_engine.cpp obj/*.o
+          ./read_image synth/s3_3.png synth/s2_3.png synth/s4_0.png | tee selftest.txt
+          grep -q "TOTAL word accuracy 0.9\|TOTAL word accuracy 1.0" selftest.txt
+
+      - name: Signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+          fi
+
+      - name: Build
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: gradle --no-daemon --stacktrace assembleRelease
+
+      - name: Publish APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          APK=app/build/outputs/apk/release/app-release.apk
+          cp "$APK" BrailleReader.apk
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest BrailleReader.apk --prerelease --title "Test build ${GITHUB_RUN_NUMBER}" --notes "Built from ${GITHUB_SHA}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BrailleReader-apk
+          path: BrailleReader.apk

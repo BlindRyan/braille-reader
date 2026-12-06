@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:accessibilityHeading="true"
+            android:text="@string/braille_type"
+            android:textColor="#FFD54F"
+            android:textSize="22sp" />
+
+        <RadioGroup
+            android:id="@+id/gradeGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <RadioButton android:id="@+id/gradeAuto" android:layout_width="match_parent" android:layout_height="56dp" android:text="@string/grade_auto" android:textColor="#FFFFFF" android:textSize="18sp" />
+            <RadioButton android:id="@+id/gradeContracted" android:layout_width="match_parent" android:layout_height="56dp" android:text="@string/grade_contracted" android:textColor="#FFFFFF" android:textSize="18sp" />
+            <RadioButton android:id="@+id/gradeUncontracted" android:layout_width="match_parent" android:layout_height="56dp" android:text="@string/grade_uncontracted" android:textColor="#FFFFFF" android:textSize="18sp" />
+        </RadioGroup>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:accessibilityHeading="true"
+            android:text="@string/flashlight"
+            android:textColor="#FFD54F"
+            android:textSize="22sp" />
+
+        <RadioGroup
+            android:id="@+id/flashGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <RadioButton android:id="@+id/flashAsk" android:layout_width="match_parent" android:layout_height="56dp" android:text="@string/flash_ask" android:textColor="#FFFFFF" android:textSize="18sp" />
+            <RadioButton android:id="@+id/flashAuto" android:layout_width="match_parent" android:layout_height="56dp" android:text="@string/flash_auto" android:textColor="#FFFFFF" android:textSize="18sp" />
+            <RadioButton android:id="@+id/flashNever" android:layout_width="match_parent" android:layout_height="56dp" android:text="@string/flash_never" android:textColor="#FFFFFF" android:textSize="18sp" />
+        </RadioGroup>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:accessibilityHeading="true"
+            android:text="@string/guidance"
+            android:textColor="#FFD54F"
+            android:textSize="22sp" />
+
+        <RadioGroup
+            android:id="@+id/guideGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <RadioButton android:id="@+id/guideSounds" android:layout_width="match_parent" android:layout_height="56dp" android:text="@string/guide_sounds" android:textColor="#FFFFFF" android:textSize="18sp" />
+            <RadioButton android:id="@+id/guideShort" android:layout_width="match_parent" android:layout_height="56dp" android:text="@string/guide_short" android:textColor="#FFFFFF" android:textSize="18sp" />
+            <RadioButton android:id="@+id/guideDetailed" android:layout_width="match_parent" android:layout_height="56dp" android:text="@string/guide_detailed" android:textColor="#FFFFFF" android:textSize="18sp" />
+        </RadioGroup>
+
+        <CheckBox
+            android:id="@+id/autoCapture"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:minHeight="56dp"
+            android:text="@string/auto_capture"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:accessibilityHeading="true"
+            android:text="@string/about"
+            android:textColor="#FFD54F"
+            android:textSize="22sp" />
+
+        <TextView
+            android:id="@+id/aboutText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/about_text"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp" />
+    </LinearLayout>
+</ScrollView>
